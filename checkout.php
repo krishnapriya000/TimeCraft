@@ -48,131 +48,416 @@ foreach ($cart_items as $id) {
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Checkout</title>
+    <title>Secure Checkout</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            padding: 20px;
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        .container {
-            max-width: 500px;
-            margin: 0 auto;
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
         }
-        h1 {
-            text-align: center;
-            color: #333;
-        }
-        .checkout-form {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
+
+        /* Navigation Bar */
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 0;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .nav-links .active {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .checkout-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #528FF0 0%, #3f7ad6 100%);
+            padding: 25px 30px;
+            color: white;
+        }
+        
+        .card-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .card-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .card-body {
+            padding: 35px 30px;
+        }
+        
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 24px;
         }
+        
         label {
             display: block;
-            margin-bottom: 5px;
-            color: #555;
-            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
         }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 18px;
+        }
+        
         input, textarea {
             width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            box-sizing: border-box;
-            font-size: 14px;
+            padding: 14px 15px 14px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
         }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #528FF0;
+            box-shadow: 0 0 0 3px rgba(82, 143, 240, 0.1);
+        }
+        
         textarea {
             resize: vertical;
-            min-height: 80px;
+            min-height: 100px;
+            padding-top: 14px;
         }
-        .total-section {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 4px;
-            margin: 20px 0;
-            text-align: center;
+        
+        .helper-text {
+            font-size: 13px;
+            color: #666;
+            margin-top: 6px;
+            display: block;
         }
-        .total-section strong {
-            font-size: 20px;
-            color: #28a745;
+        
+        .order-summary {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
         }
-        button {
-            background: #528FF0;
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        
+        .summary-row:last-child {
+            margin-bottom: 0;
+            padding-top: 15px;
+            border-top: 2px dashed #ccc;
+            margin-top: 15px;
+        }
+        
+        .summary-label {
+            color: #666;
+        }
+        
+        .summary-value {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .total-amount {
+            font-size: 28px !important;
+            color: #28a745 !important;
+            font-weight: 700 !important;
+        }
+        
+        .pay-button {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
             color: white;
             border: none;
-            padding: 12px 20px;
+            padding: 16px 20px;
             width: 100%;
             cursor: pointer;
-            font-size: 16px;
-            border-radius: 4px;
-            transition: background 0.3s;
+            font-size: 17px;
+            font-weight: 600;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
         }
-        button:hover {
-            background: #3f7ad6;
+        
+        .pay-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
         }
-        button:disabled {
+        
+        .pay-button:active {
+            transform: translateY(0);
+        }
+        
+        .pay-button:disabled {
             background: #ccc;
             cursor: not-allowed;
+            transform: none;
         }
+        
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+            color: #666;
+            font-size: 13px;
+        }
+        
+        .secure-badge::before {
+            content: "🔒";
+            font-size: 16px;
+        }
+        
         .empty-cart {
             text-align: center;
-            padding: 40px;
+            padding: 60px 30px;
             background: white;
-            border-radius: 8px;
+            border-radius: 20px;
         }
+        
+        .empty-cart-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        
+        .empty-cart h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .empty-cart p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+        
         .empty-cart a {
-            color: #528FF0;
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #528FF0 0%, #3f7ad6 100%);
+            color: white;
             text-decoration: none;
-            font-weight: bold;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
         }
-        .error {
-            color: #dc3545;
-            font-size: 14px;
-            margin-top: 5px;
+        
+        .empty-cart a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(82, 143, 240, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .page-header h1 {
+                font-size: 28px;
+            }
+
+            .card-body {
+                padding: 25px 20px;
+            }
+            
+            .total-amount {
+                font-size: 24px !important;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.php" class="logo">⌚ TimeCraft</a>
+            <div class="nav-links">
+                <a href="index.php">🏠 Home</a>
+                <a href="customize.php">⚙️ Customize</a>
+                <a href="order.php">📦 Orders</a>
+                <a href="cart.php">🛒 Cart</a>
+                <a href="logout.php">🚪 Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Secure Checkout</h1>
+        <p>Complete your order in just a few steps</p>
+    </div>
+
     <div class="container">
-        <h1>🛒 Checkout</h1>
         
         <?php if (empty($cart_items)): ?>
-            <div class="empty-cart">
-                <p>Your cart is empty.</p>
-                <a href="index.php">← Go shopping</a>
+            <div class="checkout-card">
+                <div class="empty-cart">
+                    <div class="empty-cart-icon">🛒</div>
+                    <h2>Your cart is empty</h2>
+                    <p>Add some amazing watches to your cart to proceed</p>
+                    <a href="index.php">← Start Shopping</a>
+                </div>
             </div>
         <?php else: ?>
-            <div class="checkout-form">
-                <form id="checkoutForm">
-                    <div class="form-group">
-                        <label>Full Name:</label>
-                        <input type="text" id="name" name="name" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>Delivery Address:</label>
-                        <textarea id="address" name="address" required></textarea>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>Phone Number:</label>
-                        <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
-                        <small style="color: #666;">Enter 10 digit number</small>
-                    </div>
-                    
-                    <div class="total-section">
-                        <p>Total Amount</p>
-                        <strong>₹<?= number_format($total, 2) ?></strong>
-                    </div>
-                    
-                    <button type="button" id="payBtn">Proceed to Pay</button>
-                </form>
+            <div class="checkout-card">
+                <div class="card-header">
+                    <h2>Delivery Information</h2>
+                    <p>Please provide your details for delivery</p>
+                </div>
+                
+                <div class="card-body">
+                    <form id="checkoutForm">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">👤</span>
+                                <input type="text" id="name" name="name" placeholder="John Doe" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Delivery Address</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📍</span>
+                                <textarea id="address" name="address" placeholder="Enter your complete delivery address" required></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📱</span>
+                                <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="9876543210" required>
+                            </div>
+                            <small class="helper-text">Enter 10 digit mobile number</small>
+                        </div>
+                        
+                        <div class="order-summary">
+                            <div class="summary-row">
+                                <span class="summary-label">Items in Cart</span>
+                                <span class="summary-value"><?= count($cart_items) ?> item(s)</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Subtotal</span>
+                                <span class="summary-value">₹<?= number_format($total, 2) ?></span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Total Amount</span>
+                                <span class="summary-value total-amount">₹<?= number_format($total, 2) ?></span>
+                            </div>
+                        </div>
+                        
+                        <button type="button" id="payBtn" class="pay-button">
+                            <span>🔐</span>
+                            <span>Proceed to Secure Payment</span>
+                        </button>
+                        
+                        <div class="secure-badge">
+                            Secured by Razorpay
+                        </div>
+                    </form>
+                </div>
             </div>
         <?php endif; ?>
     </div>
@@ -182,7 +467,6 @@ foreach ($cart_items as $id) {
         document.getElementById('payBtn').addEventListener('click', function() {
             const form = document.getElementById('checkoutForm');
             
-            // Validate form
             if (!form.checkValidity()) {
                 form.reportValidity();
                 return;
@@ -191,9 +475,8 @@ foreach ($cart_items as $id) {
             const name = document.getElementById('name').value;
             const address = document.getElementById('address').value;
             const phone = document.getElementById('phone').value;
-            const amount = <?= $total * 100 ?>; // Convert to paise
+            const amount = <?= $total * 100 ?>;
             
-            // Create Razorpay order
             fetch('create_order.php', {
                 method: 'POST',
                 headers: {
@@ -208,7 +491,6 @@ foreach ($cart_items as $id) {
                     return;
                 }
                 
-                // Open Razorpay checkout
                 const options = {
                     key: data.key,
                     amount: data.amount,
@@ -217,7 +499,6 @@ foreach ($cart_items as $id) {
                     description: "Order Payment",
                     order_id: data.order_id,
                     handler: function(response) {
-                        // Verify payment
                         fetch('verify_payment.php', {
                             method: 'POST',
                             headers: {
